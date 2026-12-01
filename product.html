@@ -4,6 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Product | Adornme</title>
+  <meta name="description" content="Personalized fine jewelry by Adornme in sterling silver, gold plated, 14K and 18K gold. Add an initial or engraving. Designed in Newport Beach.">
+  <link rel="canonical" href="https://www.adornme.ai/product.html">
+  <meta property="og:site_name" content="Adornme">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adornme | Personalized fine jewelry">
+  <meta property="og:description" content="Personalized fine jewelry by Adornme in sterling silver, gold plated, 14K and 18K gold. Add an initial or engraving. Designed in Newport Beach.">
+  <meta property="og:url" content="https://www.adornme.ai/product.html">
+  <meta property="og:image" content="https://www.adornme.ai/assets/adornme-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Adornme Bleeding Heart necklace engraved with the initial M">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/home-gallery-v24.css">
   <style>
     /* PRODUCT DETAIL — v43.0 (Silver + Gold Plated; 14K / 18K gold with Add to bag where priced) */
@@ -117,6 +129,24 @@
       main.innerHTML = `<div class="product-missing"><h1>Piece not found</h1><p>We couldn't find the piece you were looking for.</p><a class="cta-secondary" href="trinity-collection.html">Back to the Gallery</a></div>`;
     } else {
       document.title = `${product.title} | Adornme`;
+      // Search engines: this piece's own description, address and product details (name, image, price range)
+      (function setProductMeta() {
+        const url = `https://www.adornme.ai/product.html?id=${product.id}`;
+        const metalsText = adornmeHasGold(product) ? "sterling silver, gold plated, 14K and 18K gold" : "sterling silver and gold plated";
+        const desc = `${product.title} by Adornme. ${product.lede} Available in ${metalsText}. Designed in Newport Beach.`;
+        const setAttr = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+        setAttr('meta[name="description"]', "content", desc);
+        setAttr('meta[property="og:title"]', "content", document.title);
+        setAttr('meta[property="og:description"]', "content", desc);
+        setAttr('meta[property="og:url"]', "content", url);
+        setAttr('link[rel="canonical"]', "href", url);
+        const prices = [];
+        (function walk(o) { for (const v of Object.values(o || {})) { if (typeof v === "number") prices.push(v); else if (v && typeof v === "object") walk(v); } })(product.prices);
+        const ld = { "@context": "https://schema.org", "@type": "Product", name: product.title, description: desc,
+          image: [new URL(product.image, "https://www.adornme.ai/").href], brand: { "@type": "Brand", name: "Adornme" }, url };
+        if (prices.length) ld.offers = { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length, availability: "https://schema.org/InStock" };
+        const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+      })();
       const metals = adornmeMetalsFor(product);
       const hasGold = adornmeHasGold(product);
       const isGoldMetal = (m) => !!(METALS[m] && METALS[m].gold);
