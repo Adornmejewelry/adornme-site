@@ -55,6 +55,7 @@ function adornmeChainLine(product) {
 const PRODUCTS = [
   {
     id: "engravable-necklace", title: "The Bleeding Heart Engravable Necklace",
+    seoTitle: "Engraved Initial Heart Necklace, Pearl or Stone Drop", seoDescription: "A personalized initial heart necklace: our 17mm signature heart, engraved with an initial, on a fine chain with a pearl or stone drop.",
     collection: "bleeding-heart", category: "necklaces",
     drops: ["synthetic", "pearl"],
     initialPhotos: "assets/products/initials/engravable-necklace/",   // blank.jpg + A.jpg … Z.jpg (the chosen letter engraved)
@@ -68,6 +69,7 @@ const PRODUCTS = [
   },
   {
     id: "engravable-pendant", title: "The Bleeding Heart Engravable Pendant",
+    seoTitle: "Engraved Initial Heart Pendant, Pearl or Stone Drop", seoDescription: "An engraved initial heart pendant: the 17mm heart with a flatter face made to hold an initial, finished with a pearl or stone drop.",
     collection: "bleeding-heart", category: "pendants",
     drops: ["synthetic", "pearl"],
     initialPhotos: "assets/products/initials/engravable-pendant/",   // blank.jpg + A.jpg … Z.jpg (the chosen letter engraved)
@@ -80,6 +82,7 @@ const PRODUCTS = [
   },
   {
     id: "classic-pendant", title: "The Bleeding Heart Classic Pendant",
+    seoTitle: "Classic Heart Pendant with Pearl or Stone Drop", seoDescription: "A classic heart pendant: the original rounded Bleeding Heart, soft and dimensional, 15mm, with a pearl or stone drop.",
     collection: "bleeding-heart", category: "pendants",
     drops: ["synthetic", "pearl"],
     prices: { silver: { synthetic: 245, pearl: 245 }, plated: { synthetic: 265, pearl: 265 }, gold14: { synthetic: 945, pearl: 945, diamond: 1145 }, gold18: { synthetic: 1285, pearl: 1285, diamond: 1485 } },
@@ -91,6 +94,7 @@ const PRODUCTS = [
   },
   {
     id: "stone-pendant", title: "The Bleeding Heart Stone Pendant",
+    seoTitle: "Pink Heart Pendant with Sparkling Drop", seoDescription: "A pink heart pendant: a carved 10mm pink heart stone set with a sparkling drop, a sweet gift for her.",
     collection: "bleeding-heart", category: "pendants",
     drops: ["synthetic"], stoneHeart: true,
     prices: { silver: { synthetic: 215 }, plated: { synthetic: 235 }, gold14: { synthetic: 650, diamond: 850 }, gold18: { synthetic: 950, diamond: 1150 } },
@@ -102,6 +106,7 @@ const PRODUCTS = [
   },
   {
     id: "engravable-ring", title: "The Bleeding Heart Engravable Ring",
+    seoTitle: "Engraved Initial Heart Ring, Pearl or Stone Drop", seoDescription: "An engraved initial heart ring: a 12mm engravable heart on a slim band, with a pearl or stone drop.",
     collection: "bleeding-heart", category: "rings",
     drops: ["synthetic", "pearl"],
     initialPhotos: "assets/products/initials/engravable-ring/",   // blank.jpg + A.jpg … Z.jpg (the chosen letter engraved)
@@ -115,6 +120,7 @@ const PRODUCTS = [
   },
   {
     id: "stone-ring", title: "The Bleeding Heart Stone Ring",
+    seoTitle: "Pink Heart Stone Ring", seoDescription: "A pink heart ring: a carved 10mm pink heart stone on a slim band, with a sparkling drop.",
     collection: "bleeding-heart", category: "rings",
     drops: ["synthetic"], stoneHeart: true,
     prices: { silver: { synthetic: 245 }, plated: { synthetic: 265 }, gold14: { synthetic: 1075, diamond: 1275 }, gold18: { synthetic: 1450, diamond: 1650 } },
@@ -127,6 +133,7 @@ const PRODUCTS = [
   },
   {
     id: "engravable-stud", title: "The Bleeding Heart Engravable Stud Earrings",
+    seoTitle: "Engraved Initial Heart Stud Earrings, Pearl or Stone Drop", seoDescription: "Engraved initial heart stud earrings: a pair of 12mm engravable hearts, each with a pearl or stone drop.",
     collection: "bleeding-heart", category: "earrings",
     drops: ["synthetic", "pearl"],
     initialPhotos: "assets/products/initials/engravable-stud/",   // blank.jpg + A.jpg … Z.jpg (the chosen letter engraved)
@@ -139,6 +146,7 @@ const PRODUCTS = [
   },
   {
     id: "engravable-chain-ear", title: "The Bleeding Heart Engravable Chain Earrings",
+    seoTitle: "Engraved Initial Heart Drop Earrings on Chain", seoDescription: "Engraved initial heart drop earrings: 12mm engravable hearts on delicate chain, each with a pearl or stone drop.",
     collection: "bleeding-heart", category: "earrings",
     drops: ["synthetic", "pearl"],
     initialPhotos: "assets/products/initials/engravable-chain-ear/",   // blank.jpg + A.jpg … Z.jpg (the chosen letter engraved)
@@ -151,6 +159,7 @@ const PRODUCTS = [
   },
   {
     id: "stone-stud", title: "The Bleeding Heart Stone Stud Earrings",
+    seoTitle: "Pink Heart Stud Earrings", seoDescription: "Pink heart stud earrings: carved 8mm pink heart stones with a sparkling drop, kept light for every day.",
     collection: "bleeding-heart", category: "earrings",
     drops: ["synthetic"], stoneHeart: true,
     prices: { silver: { synthetic: 275 }, plated: { synthetic: 295 }, gold14: { synthetic: 895, diamond: 1295 }, gold18: { synthetic: 1090, diamond: 1490 } },
@@ -162,6 +171,7 @@ const PRODUCTS = [
   },
   {
     id: "stone-hook", title: "The Bleeding Heart Stone Hook Earrings",
+    seoTitle: "Pink Heart Dangle Earrings, Hook Style", seoDescription: "Pink heart dangle earrings: carved 10mm pink heart stones on easy hooks, each with a sparkling drop.",
     collection: "bleeding-heart", category: "earrings",
     drops: ["synthetic"], stoneHeart: true,
     prices: { silver: { synthetic: 315 }, plated: { synthetic: 335 }, gold14: { synthetic: 950, diamond: 1350 }, gold18: { synthetic: 1190, diamond: 1590 } },
@@ -173,6 +183,7 @@ const PRODUCTS = [
   },
   {
     id: "stone-chain-ear", title: "The Bleeding Heart Stone Chain Earrings",
+    seoTitle: "Pink Heart Chain Drop Earrings", seoDescription: "Pink heart chain drop earrings: carved 10mm pink heart stones on delicate chain, each with a sparkling drop.",
     collection: "bleeding-heart", category: "earrings",
     drops: ["synthetic"], stoneHeart: true,
     prices: { silver: { synthetic: 345 }, plated: { synthetic: 365 }, gold14: { synthetic: 950, diamond: 1350 }, gold18: { synthetic: 1350, diamond: 1750 } },
@@ -184,6 +195,7 @@ const PRODUCTS = [
   },
   {
     id: "classic-chain-ear", title: "The Bleeding Heart Classic Chain Earrings",
+    seoTitle: "Heart Chain Drop Earrings, Pearl or Stone Drop", seoDescription: "Heart chain drop earrings: the rounded 15mm Classic heart on delicate chain, with a pearl or stone drop.",
     collection: "bleeding-heart", category: "earrings",
     drops: ["synthetic", "pearl"],
     prices: { silver: { synthetic: 345, pearl: 345 }, plated: { synthetic: 365, pearl: 365 }, gold14: { synthetic: 2045, pearl: 2045, diamond: 2445 }, gold18: { synthetic: 2790, pearl: 2790, diamond: 3190 } },
@@ -195,6 +207,7 @@ const PRODUCTS = [
   },
   {
     id: "flower-cross", title: "Flower Cross",
+    seoTitle: "Flower Cross Pendant with Pearl Drop for Women", seoDescription: "A flower cross pendant for women: a cross softened by an enamel bloom and a freshwater pearl drop, a gift for baptism, Communion or Confirmation.",
     collection: "devotion", category: "pendants",
     drops: ["pearl"],
     prices: { silver: { pearl: 175 }, plated: { pearl: 195 }, gold14: { pearl: 665 }, gold18: { pearl: 960 } },
@@ -206,6 +219,7 @@ const PRODUCTS = [
   },
   {
     id: "heart-cross", title: "Heart Cross",
+    seoTitle: "Heart Cross Pendant with Red Stone and Pearl Drop", seoDescription: "A heart cross pendant: a cross holding a heart at its center, with a red stone accent and a freshwater pearl drop.",
     collection: "devotion", category: "pendants",
     drops: ["pearl"],
     prices: { silver: { pearl: 155 }, plated: { pearl: 175 }, gold14: { pearl: 780 }, gold18: { pearl: 1065 } },
@@ -217,6 +231,7 @@ const PRODUCTS = [
   },
   {
     id: "christ-risen", title: "Christ Risen",
+    seoTitle: "Christ Risen Jesus Pendant with Pearl Drop", seoDescription: "A Christ Risen pendant: Jesus rising in triumph, arms raised, heart held below, with a red stone accent and a freshwater pearl drop.",
     collection: "devotion", category: "pendants",
     drops: ["pearl"],
     prices: { silver: { pearl: 225 }, plated: { pearl: 245 }, gold14: { pearl: 750 }, gold18: { pearl: 1065 } },
@@ -228,6 +243,7 @@ const PRODUCTS = [
   },
   {
     id: "adornme-chain", title: "The Adornme Chain",
+    seoTitle: "Fine Cable Chain Necklace, 16, 18 or 24 Inch", seoDescription: "A fine cable chain necklace in 16″, 18″ or 24″, made to wear with any Adornme pendant.",
     collection: "chain", category: "chains",
     drops: [], lengthPricing: true,
     prices: { silver: { "16″": 20, "18″": 25, "24″": 30 }, plated: { "16″": 30, "18″": 35, "24″": 40 }, gold14: { "16″": 400, "18″": 450, "24″": 550 }, gold18: { "16″": 575, "18″": 625, "24″": 795 } },
@@ -239,6 +255,7 @@ const PRODUCTS = [
   },
   {
     id: "pearl-bracelet", title: "The Bleeding Heart Pearl Bracelet",
+    seoTitle: "Initial Pearl Bracelet with Six Engraved Hearts", seoDescription: "A personalized initial pearl bracelet: six engravable hearts on a strand of freshwater pearls, each with a pearl drop.",
     collection: "bleeding-heart", category: "bracelets",
     drops: ["pearl"],
     prices: { silver: { pearl: 540 }, plated: { pearl: 570 }, gold14: { pearl: 2465 }, gold18: { pearl: 3235 } },
@@ -251,6 +268,7 @@ const PRODUCTS = [
   },
   {
     id: "pearl-necklace", title: "The Bleeding Heart Pearl Necklace",
+    seoTitle: "Initial Pearl Necklace with Ten Engraved Hearts", seoDescription: "A personalized initial pearl necklace: ten engravable hearts on a strand of freshwater pearls, each with a pearl drop.",
     collection: "bleeding-heart", category: "necklaces",
     drops: ["pearl"],
     prices: { silver: { pearl: 810 }, plated: { pearl: 840 }, gold14: { pearl: 4110 }, gold18: { pearl: 5395 } },
@@ -263,6 +281,7 @@ const PRODUCTS = [
   },
   {
     id: "open-heart", title: "The Open Heart Pendant",
+    seoTitle: "Open Heart Initial Pendant with Pink and Yellow Stones", seoDescription: "An open heart initial pendant: a 21mm open heart with your initial suspended within, framed by leaves set with pink and yellow stones.",
     collection: "bleeding-heart", category: "pendants",
     initialPhotos: "assets/products/initials/open-heart/",
     drops: ["synthetic", "pearl"],
@@ -275,6 +294,7 @@ const PRODUCTS = [
   },
   {
     id: "mens-christ-pendant", title: "Christ Risen Pendant for Men",
+    seoTitle: "Men's Christ Risen Jesus Pendant, Christian Gift for Him", seoDescription: "A men's Christ Risen pendant: Jesus rising in triumph, arms open, a small golden stone at his center, designed for him.",
     collection: "for-him", category: "pendants",
     drops: [],
     prices: { silver: { none: 345 }, plated: { none: 365 }, gold14: { none: 1500 }, gold18: { none: 2035 } },
@@ -285,6 +305,7 @@ const PRODUCTS = [
   },
   {
     id: "mens-christ-ring", title: "Christ Risen Ring for Men",
+    seoTitle: "Men's Christ Risen Ring, Christian Jesus Ring for Him", seoDescription: "A men's Christ Risen ring: a bold, substantial band carrying the risen Christ, a statement of faith you can feel.",
     collection: "for-him", category: "rings",
     drops: [],
     prices: { silver: { none: 375 }, plated: { none: 395 }, gold14: { none: 2450 }, gold18: { none: 3350 } },
