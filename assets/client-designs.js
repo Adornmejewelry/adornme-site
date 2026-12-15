@@ -24,11 +24,11 @@ function adornmeClientDesign(id) {
   return CLIENT_DESIGNS.find((d) => d.id === id) || null;
 }
 function adornmeClientDesignUrl(d) {
-  const q = new URLSearchParams({ id: d.piece, metal: d.metal, design: d.id });
+  const q = new URLSearchParams({ metal: d.metal, design: d.id });
   if (d.drop) q.set("drop", d.drop);
   if (d.initial) q.set("initial", d.initial);
   if (d.goldColor) q.set("gold", d.goldColor);
-  return `product.html?${q.toString()}`;
+  return `jewelry/${d.piece}.html?${q.toString()}`;
 }
 
 if (typeof window !== "undefined") {

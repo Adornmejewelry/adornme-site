@@ -176,7 +176,7 @@
         const metals = adornmeMetalsFor(p).map((m)=>`<span class="metal-swatch ${m}" title="${METALS[m].label}"></span>`).join("");
         const tag = p.tag ? `<span class="shop-card-tag">${p.tag}</span>` : "";
         const galleryImg = p.imageInitial || p.image;
-        return `<a class="shop-card" href="product.html?id=${p.id}"><div class="shop-card-image">${tag}<img src="${galleryImg}" alt="${p.title}"></div><h3>${p.title}</h3><p class="shop-card-price">${fromPriceFor(p)!=null ? `From $${fromPriceFor(p).toLocaleString()}` : ""}</p>${goldLine(p)}<div class="shop-card-metals">${metals}</div></a>`;
+        return `<a class="shop-card" href="jewelry/${p.id}.html"><div class="shop-card-image">${tag}<img src="${galleryImg}" alt="${p.title}"></div><h3>${p.title}</h3><p class="shop-card-price">${fromPriceFor(p)!=null ? `From $${fromPriceFor(p).toLocaleString()}` : ""}</p>${goldLine(p)}<div class="shop-card-metals">${metals}</div></a>`;
       }).join("");
     }
 

@@ -3,95 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Product | Adornme</title>
+  <title>Adornme | Personalized jewelry</title>
   <meta name="description" content="Personalized jewelry by Adornme in sterling silver, gold plated, 14K and 18K gold. Add an initial or engraving. Designed in Newport Beach.">
-  <link rel="canonical" href="https://www.adornme.ai/product.html">
-  <meta property="og:site_name" content="Adornme">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Adornme | Personalized jewelry">
-  <meta property="og:description" content="Personalized jewelry by Adornme in sterling silver, gold plated, 14K and 18K gold. Add an initial or engraving. Designed in Newport Beach.">
-  <meta property="og:url" content="https://www.adornme.ai/product.html">
-  <meta property="og:image" content="https://www.adornme.ai/assets/adornme-share-v2.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Adornme Bleeding Heart necklace engraved with the initial M">
-  <meta name="twitter:card" content="summary_large_image">
+  <script src="assets/products-data.js"></script>
+  <script>
+    // Every piece now has its own page: jewelry/<id>.html. Old links (product.html?id=…) go there,
+    // keeping any other choices in the link (metal, drop, initial, gold color, client design).
+    (function () {
+      var q = new URLSearchParams(location.search), id = q.get("id");
+      if (id && PRODUCTS.some(function (p) { return p.id === id; })) {
+        q.delete("id");
+        var rest = q.toString();
+        location.replace("/jewelry/" + id + ".html" + (rest ? "?" + rest : "") + location.hash);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="assets/home-gallery-v24.css">
-  <style>
-    /* PRODUCT DETAIL — v43.0 (Silver + Gold Plated; 14K / 18K gold with Add to bag where priced) */
-    .product-page { padding: clamp(36px,4vw,60px) clamp(20px,4vw,56px) clamp(60px,8vw,100px); max-width:1320px; margin:0 auto; }
-    .breadcrumb { margin-bottom:28px; font:500 11px/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--ink-soft); }
-    .breadcrumb a { color:var(--ink-soft); transition:color .25s ease; }
-    .breadcrumb a:hover { color:var(--antique-gold); }
-    .breadcrumb span { color:var(--ink); margin:0 8px; }
-    .product-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(40px,5vw,80px); align-items:start; }
-    @media (max-width:900px){ .product-layout{ grid-template-columns:1fr; } }
-    .product-image-wrap { position:sticky; top:112px; }
-    .product-main-image { aspect-ratio:1; background:var(--paper); border:1px solid var(--rule); overflow:hidden; position:relative; }
-    .product-main-image img { width:100%; height:100%; object-fit:cover; transition:opacity .25s ease, filter .35s ease; }
-    .product-main-image img.metal-silver { filter:grayscale(.85) brightness(1.12) contrast(.98); }
-    .product-main-image img.metal-plated { filter:saturate(1.15) brightness(1.04) hue-rotate(-4deg); }
-    .product-main-image img.metal-gold14, .product-main-image img.metal-gold18 { filter:none; }
-    .product-main-image img.gc-white { filter:grayscale(.82) brightness(1.14) contrast(.97) !important; }
-    .product-main-image img.gc-rose { filter:saturate(1.35) hue-rotate(-18deg) brightness(1.03) !important; }
-    .product-info { padding-top:4px; }
-    .product-info .eyebrow { color:var(--antique-gold); }
-    .product-info h1 { margin-top:12px; font:400 clamp(32px,4vw,48px)/1.1 var(--serif); color:var(--ink); letter-spacing:.005em; }
-    .product-lede { margin-top:18px; color:var(--ink-soft); font:italic 400 clamp(16px,1.7vw,18px)/1.55 var(--serif); }
-    .product-price { margin-top:24px; font:500 clamp(24px,2.8vw,30px)/1 var(--serif); color:var(--ink); letter-spacing:.01em; min-height:32px; }
-    .product-price .price-loading { color:var(--ink-soft); font-style:italic; font-size:18px; }
-    .product-controls { margin-top:36px; display:grid; gap:28px; }
-    .control-group { display:grid; gap:12px; }
-    .control-group .label { font:600 11px/1 var(--sans); letter-spacing:.26em; text-transform:uppercase; color:var(--ink); }
-    .control-group .label-detail { font:500 13px/1 var(--sans); color:var(--ink-soft); letter-spacing:.01em; text-transform:none; margin-left:8px; }
-    .control-options { display:flex; flex-wrap:wrap; gap:8px; }
-    .opt { padding:10px 16px; border:1px solid var(--rule); background:var(--ivory); color:var(--ink); font:500 13px/1 var(--sans); letter-spacing:.02em; transition:all .2s ease; border-radius:999px; display:inline-flex; align-items:center; gap:8px; cursor:pointer; }
-    .opt:hover { border-color:var(--antique-gold); color:var(--antique-gold); }
-    .opt.active { background:var(--ink); color:var(--ivory); border-color:var(--ink); }
-    .opt.active:hover { color:var(--ivory); }
-    .opt[disabled], .opt.disabled { opacity:.35; cursor:not-allowed; pointer-events:none; }
-    .opt .dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
-    .opt .dot.silver { background:#C9CDCF; border:1px solid #999; }
-    .opt .dot.plated { background:#E2BA62; border:1px solid #B08A2E; }
-    .opt .dot.gold14 { background:#E9C66B; border:1px solid #B98C24; }
-    .opt .dot.gold18 { background:#E8B84B; border:1px solid #A87A18; }
-    .client-credit { margin-top:10px; color:var(--antique-gold); font:600 11px/1.4 var(--sans); letter-spacing:.18em; text-transform:uppercase; }
-    .client-credit em { font:italic 400 15px/1 var(--serif); letter-spacing:0; text-transform:none; color:var(--ink); }
-    .chain-line { margin-top:10px; color:var(--ink-soft); font:italic 400 14px/1.5 var(--serif); }
-    .chain-line a { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
-    .gold-note { color:var(--ink); font:italic 400 14px/1.55 var(--serif); padding:12px 14px; background:var(--cream); border-left:2px solid var(--antique-gold); }
-    .opt.static { cursor:default; pointer-events:none; }
-    .engraving-input { padding:14px 16px; width:100%; border:1px solid var(--rule); background:var(--ivory); color:var(--ink); font:400 15px/1.5 var(--serif); border-radius:4px; }
-    .engraving-input:focus { outline:none; border-color:var(--antique-gold); }
-    .helper { color:var(--ink-soft); font:italic 400 13px/1.55 var(--serif); }
-    .product-actions { margin-top:36px; display:grid; gap:12px; }
-    .cta-primary { padding:18px 28px; background:var(--ink); color:var(--ivory); border:none; border-radius:999px; font:600 14px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:background .25s ease; text-align:center; }
-    .cta-primary:hover { background:var(--aegean-deep); }
-    .cta-primary[disabled] { opacity:.5; cursor:not-allowed; }
-    .cta-secondary { padding:16px 24px; background:transparent; color:var(--ink); border:1px solid var(--rule); border-radius:999px; font:600 12px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:all .25s ease; text-align:center; text-decoration:none; display:block; }
-    .cta-secondary:hover { border-color:var(--antique-gold); color:var(--antique-gold); }
-    .trust-strip { margin-top:32px; padding:20px; background:var(--cream); text-align:center; color:var(--ink); font:400 13px/1.6 var(--sans); letter-spacing:.01em; }
-    .trust-strip em { display:block; margin-top:6px; color:var(--ink-soft); font:italic 400 13px/1.5 var(--serif); }
-    .product-meta { margin-top:40px; padding-top:32px; border-top:1px solid var(--rule); }
-    .product-meta h3 { font:500 14px/1 var(--serif); letter-spacing:.04em; color:var(--ink); margin-bottom:10px; }
-    .product-meta p { color:var(--ink-soft); font:400 15px/1.7 var(--serif); margin-bottom:18px; }
-    .product-meta-detail { display:grid; grid-template-columns:140px 1fr; gap:8px 16px; margin-top:14px; font:400 14px/1.6 var(--sans); }
-    .product-meta-detail dt { color:var(--ink-soft); font-weight:500; }
-    .product-meta-detail dd { margin:0; color:var(--ink); }
-    .related-section { max-width:1320px; margin:0 auto; padding:clamp(40px,5vw,64px) clamp(20px,4vw,56px) clamp(60px,8vw,100px); border-top:1px solid var(--rule); }
-    .related-title { text-align:center; margin-bottom:40px; font:italic 400 clamp(26px,3vw,34px)/1.1 var(--serif); color:var(--ink); }
-    .related-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(16px,2vw,28px); }
-    @media (max-width:720px){ .related-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    .related-card { display:block; text-decoration:none; color:var(--ink); }
-    .related-image { aspect-ratio:1; background:var(--paper); border:1px solid var(--rule); overflow:hidden; margin-bottom:10px; }
-    .related-image img { width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
-    .related-card:hover .related-image img { transform:scale(1.04); }
-    .related-card h4 { font:400 14px/1.3 var(--serif); color:var(--ink); margin-bottom:4px; }
-    .related-card .price-small { font:500 12px/1.4 var(--sans); color:var(--ink-soft); }
-    .product-missing { max-width:600px; margin:80px auto; padding:0 24px; text-align:center; }
-    .product-missing h1 { font:italic 400 clamp(32px,4vw,44px)/1.1 var(--serif); color:var(--ink); margin-bottom:16px; }
-    .product-missing p { color:var(--ink-soft); font:400 17px/1.6 var(--serif); margin-bottom:32px; }
-  </style>
+  <link rel="stylesheet" href="assets/product-page.css">
 </head>
 <body>
   <nav class="nav" aria-label="Primary navigation">
@@ -112,222 +40,10 @@
     <div class="legal"><span>© 2026 Adornme · Dr. Mira "Mehraein" Mokhberi, Founder</span><span>Designed in Newport Beach · Made in Downtown Los Angeles</span></div>
   </footer>
 
-  <script src="assets/products-data.js"></script>
+  <!-- products-data.js is loaded in the head (for the redirect above) -->
   <script src="assets/client-designs.js"></script>
   <script src="assets/shopify-checkout.js"></script>
-  <script>
-    // ===== PRODUCT PAGE — v43.0 =====
-    // Silver + Gold Plated on every piece; 14K / 18K gold (yellow, white, rose) with Add to bag where the piece has gold prices.
-    // Drops per piece and metal (lab diamond in gold). Prices: live Shopify, falling back to products-data.js.
-    const params = new URLSearchParams(window.location.search);
-    const productId = params.get("id");
-    const product = PRODUCTS.find((p) => p.id === productId);
-    const main = document.getElementById("productMain");
-    const COLLECTION_NAMES = { "bleeding-heart":"The Bleeding Heart Collection", "devotion":"The Devotion Collection", "for-him":"For Him", "chain":"The Adornme Chain" };
-
-    if (!product) {
-      main.innerHTML = `<div class="product-missing"><h1>Piece not found</h1><p>We couldn't find the piece you were looking for.</p><a class="cta-secondary" href="trinity-collection.html">Back to the Gallery</a></div>`;
-    } else {
-      document.title = `${product.seoTitle || product.title} | Adornme`;
-      // Search engines: this piece's own description, address and product details (name, image, price range)
-      (function setProductMeta() {
-        const url = `https://www.adornme.ai/product.html?id=${product.id}`;
-        const metalsText = adornmeHasGold(product) ? "sterling silver, gold plated, 14K and 18K gold" : "sterling silver and gold plated";
-        const desc = product.seoDescription ? `${product.seoDescription} Available in ${metalsText}.` : `${product.title} by Adornme. ${product.lede} Available in ${metalsText}. Designed in Newport Beach.`;
-        const setAttr = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
-        setAttr('meta[name="description"]', "content", desc);
-        setAttr('meta[property="og:title"]', "content", document.title);
-        setAttr('meta[property="og:description"]', "content", desc);
-        setAttr('meta[property="og:url"]', "content", url);
-        setAttr('link[rel="canonical"]', "href", url);
-        const prices = [];
-        (function walk(o) { for (const v of Object.values(o || {})) { if (typeof v === "number") prices.push(v); else if (v && typeof v === "object") walk(v); } })(product.prices);
-        const ld = { "@context": "https://schema.org", "@type": "Product", name: product.seoTitle || product.title, description: desc,
-          image: [new URL(product.image, "https://www.adornme.ai/").href], brand: { "@type": "Brand", name: "Adornme" }, url };
-        if (prices.length) ld.offers = { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length, availability: "https://schema.org/InStock" };
-        const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
-      })();
-      const metals = adornmeMetalsFor(product);
-      const hasGold = adornmeHasGold(product);
-      const isGoldMetal = (m) => !!(METALS[m] && METALS[m].gold);
-      const dropsFor = (m) => adornmeDropsFor(product, m);
-      const drops = product.drops || [];
-      const urlMetal = params.get("metal");
-      const startMetal = metals.includes(urlMetal) ? urlMetal : "plated";   // opens in Gold Plated (yellow), at its lowest price
-      const sizes = product.sizes || [];
-      const defaultSize = sizes.length ? (product.defaultSize || sizes[0]) : null;
-      // Open on the lowest-priced Gold Plated choice. (Gallery and home cards still show the overall "From $…", the silver price.)
-      const cheapest = (list, priceOf) => list.reduce((best, x) => ((priceOf(x) ?? Infinity) < (priceOf(best) ?? Infinity) ? x : best), list[0]);
-      const startSize = (product.lengthPricing && sizes.length) ? cheapest(sizes, (s) => adornmeGetMetalPrice(product, startMetal, null, s)) : defaultSize;
-      const state = {
-        metal: startMetal,
-        drop: dropsFor(startMetal).length ? cheapest(dropsFor(startMetal), (d) => adornmeGetMetalPrice(product, startMetal, d, startSize)) : null,
-        size: startSize,
-        goldColor: "yellow",
-        initial: product.initialRequired ? "M" : "—",
-        initialPicked: false,   // the page opens on the original photo (e.g. the necklace with "M") until a letter is chosen
-        engraving: ""
-      };
-      // A link from the Gallery's client designs (or any link) can preset the drop, initial and gold color.
-      const urlDrop = params.get("drop");
-      if (urlDrop && dropsFor(state.metal).includes(urlDrop)) state.drop = urlDrop;
-      const urlInitial = params.get("initial");
-      if (product.canHaveInitial && urlInitial && /^[A-Z]$/.test(urlInitial)) { state.initial = urlInitial; state.initialPicked = true; }
-      const urlGold = params.get("gold");
-      if (GOLD_COLORS.some((c) => c.id === urlGold)) state.goldColor = urlGold;
-      let clientDesign = (typeof adornmeClientDesign === "function") ? adornmeClientDesign(params.get("design")) : null;
-      if (clientDesign && clientDesign.piece !== product.id) clientDesign = null;
-      let shopifyLoaded = false;
-      const related = PRODUCTS.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
-
-      function shopifyOptions() { return adornmeShopifyOptions(product, state.metal, state.drop, state.size); }
-      function currentPrice() {
-        if (shopifyLoaded) {
-          const live = window.AdornmeShopify.livePrice(product.id, shopifyOptions());
-          if (live != null) return live;
-        }
-        return adornmeGetMetalPrice(product, state.metal, state.drop, state.size);
-      }
-
-      async function loadPrices() {
-        try {
-          if (window.AdornmeShopify && window.AdornmeShopify.getProductPricing) {
-            const data = await window.AdornmeShopify.getProductPricing(product.id);
-            shopifyLoaded = !!data;
-          }
-        } catch (e) { console.warn("[Adornme] Live pricing unavailable:", e); }
-        render();
-      }
-
-      function metalButtons() {
-        return metals.map((m) => `<button class="opt ${state.metal===m?"active":""}" data-action="set-metal" data-value="${m}" type="button"><span class="dot ${m}"></span>${METALS[m].short}</button>`).join("");
-      }
-      function goldColorButtons() {
-        return GOLD_COLORS.map((c) => `<button class="opt ${state.goldColor===c.id?"active":""}" data-action="set-gold-color" data-value="${c.id}" type="button"><span class="dot" style="background:${c.dot[0]};border:1px solid ${c.dot[1]}"></span>${c.label}</button>`).join("");
-      }
-      function dropButtons() {
-        const list = dropsFor(state.metal);
-        if (list.length === 1) return `<span class="opt active static">${DROPS[list[0]].label}</span>`;
-        return list.map((d) => `<button class="opt ${state.drop===d?"active":""}" data-action="set-drop" data-value="${d}" type="button">${DROPS[d].label}</button>`).join("");
-      }
-      // Lab diamond: a priced drop in 14K / 18K gold (on pieces with gold prices); in sterling silver, and the pink
-      // lab diamond heart on stone pieces, it is quoted on the Customize page.
-      function labDiamondLine() {
-        const goldDiamond = hasGold && (product.goldDrops || []).includes("diamond");
-        if (isGoldMetal(state.metal)) return (product.stoneHeart ? `<p class="helper">Prefer a pink lab diamond heart? <a class="lab-diamond-link" href="customize.html?piece=${product.id}&metal=${state.metal}&stone=diamond" style="text-decoration:underline;">Request a quote →</a></p>` : "");
-        const what = product.stoneHeart ? "heart or drop" : "drop";
-        const href = `customize.html?piece=${product.id}&metal=silver&${product.stoneHeart ? "stone" : "drop"}=diamond`;
-        const goldPart = goldDiamond ? "Choose 14K or 18K gold above for a lab diamond drop, or request one in sterling silver." : `Prefer a lab diamond ${what}? Available in sterling silver or solid gold.`;
-        return `<p class="helper">${goldPart} <a class="lab-diamond-link" href="${href}" style="text-decoration:underline;">Request a quote →</a></p>`;
-      }
-      // Gold on a pendant-only piece hides the chain length (the gold piece comes without a chain).
-      const showSizes = () => true;   // pendants have no sizes (chain sold separately)
-      function currentImage() {
-        const photo = (product.canHaveInitial && state.initialPicked) ? adornmeInitialPhoto(product, state.initial) : null;   // the chosen letter, engraved
-        if (photo) return photo;
-        return (product.canHaveInitial && state.initial !== "—" && product.imageInitial !== product.image) ? product.imageInitial : product.image;
-      }
-
-      function render() {
-        const sizes = (product.sizes && showSizes()) ? product.sizes : null;
-        const sizeOptions = sizes ? sizes.map((s) => `<button class="opt ${state.size===s?"active":""}" data-action="set-size" data-value="${s}" type="button">${s}</button>`).join("") : "";
-
-        let initialHtml = "";
-        if (product.canHaveInitial) {
-          const noInitialBtn = product.initialRequired ? "" : `<button class="opt ${state.initial==="—"?"active":""}" data-action="set-initial" data-value="—" type="button" style="font-style:italic;">No initial</button>`;
-          const letterBtns = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((L) => `<button class="opt ${state.initial===L?"active":""}" data-action="set-initial" data-value="${L}" type="button" style="min-width:38px;justify-content:center;font-family:var(--serif);">${L}</button>`).join("");
-          initialHtml = `<div class="control-group"><div class="label">Initial ${product.initialRequired?'<span class="label-detail">— required</span>':'<span class="label-detail">— or wear it without</span>'}</div><div class="control-options">${noInitialBtn}${letterBtns}</div></div>`;
-        }
-        let engravingHtml = "";
-        if (product.canEngrave) {
-          engravingHtml = `<div class="control-group"><div class="label">Engraving <span class="label-detail">— optional, up to 25 characters</span></div><input class="engraving-input" data-action="set-engraving" maxlength="25" placeholder="e.g. always · 12.04.23 · Maman" value="${state.engraving.replace(/"/g,"&quot;")}"><p class="helper">Hand-engraved on the back by our LA studio. Free.</p></div>`;
-        }
-
-        const price = currentPrice();
-        const priceHtml = (price != null) ? `$${price.toLocaleString()}` : `<span class="price-loading">Loading price…</span>`;
-        const btnLabel = (price != null) ? `Add to bag — $${price.toLocaleString()}` : `Add to bag`;
-        const sizeLabel = product.category === "rings" ? "Ring Size" : (product.category === "bracelets" ? "Size" : "Length");
-
-        main.innerHTML = `
-          <section class="product-page">
-            <p class="breadcrumb"><a href="index.html">Home</a><span>·</span><a href="trinity-collection.html">Gallery</a><span>·</span>${product.title}</p>
-            <div class="product-layout">
-              <div class="product-image-wrap"><div class="product-main-image"><img id="productMainImg" class="metal-${state.metal}${isGoldMetal(state.metal) && state.goldColor!=="yellow" ? " gc-"+state.goldColor : ""}" src="${currentImage()}" alt="${product.title}"></div></div>
-              <div class="product-info">
-                <div class="eyebrow">${COLLECTION_NAMES[product.collection] || ""}</div>
-                <h1>${product.title}</h1>
-                ${clientDesign ? `<p class="client-credit">Client design · <em>${clientDesign.name}</em> · designed by ${clientDesign.credit}</p>` : ""}
-                <p class="product-lede">${product.lede}</p>
-                ${adornmeChainLine(product) ? `<p class="chain-line">${adornmeChainLine(product)}</p>` : ""}
-                <p class="product-price" id="productPrice">${priceHtml}</p>
-                <div class="product-controls">
-                  <div class="control-group"><div class="label">Metal</div><div class="control-options">${metalButtons()}</div></div>
-                  ${isGoldMetal(state.metal) ? `<div class="control-group"><div class="label">Gold Color</div><div class="control-options">${goldColorButtons()}</div></div>` : ""}
-                  ${dropsFor(state.metal).length ? `<div class="control-group"><div class="label">Drop</div><div class="control-options">${dropButtons()}</div>${labDiamondLine()}</div>` : ""}
-                  ${sizes ? `<div class="control-group"><div class="label">${sizeLabel}</div><div class="control-options">${sizeOptions}</div></div>` : ""}
-                  ${initialHtml}
-                  ${engravingHtml}
-                </div>
-                <div class="product-actions">
-                  <button class="cta-primary" id="addToCartBtn" type="button" ${price==null?"disabled":""}>${btnLabel}</button>
-                  ${hasGold ? "" : `<a class="cta-secondary" href="customize.html?piece=${product.id}&metal=gold14">Want it in 14K or 18K solid gold? Request a quote →</a>`}
-                </div>
-                <div class="trust-strip">Designed in Newport Beach · Hand-finished in Downtown LA</div>
-                <div class="product-meta"><h3>The piece</h3><p>${product.materials}</p>
-                  <dl class="product-meta-detail">
-                    <dt>Metals</dt><dd>${metals.map((m) => METALS[m].label).join(" · ")}</dd>
-                    ${hasGold ? `<dt>Gold colors</dt><dd>${GOLD_COLORS.map((c) => c.label).join(" · ")}</dd>` : `<dt>Solid gold</dt><dd>14K or 18K by request</dd>`}
-                    ${drops.length ? `<dt>Drop</dt><dd>${drops.map((d) => DROPS[d].label).join(" · ")}${hasGold && (product.goldDrops || []).includes("diamond") ? " · Lab Diamond (14K / 18K gold)" : ""}</dd>` : ""}
-                  </dl>
-                </div>
-              </div>
-            </div>
-          </section>
-          ${related.length ? `<section class="related-section"><h2 class="related-title">You may also love</h2><div class="related-grid">${related.map((p) => `<a class="related-card" href="product.html?id=${p.id}"><div class="related-image"><img src="${p.image}" alt="${p.title}"></div><h4>${p.title}</h4><p class="price-small">From $${adornmeGetFromPrice(p).toLocaleString()}</p></a>`).join("")}</div></section>` : ""}
-        `;
-        bindControls();
-      }
-
-      function bindControls() {
-        document.querySelectorAll('[data-action="set-metal"]').forEach((b) => b.addEventListener("click", () => {
-          state.metal = b.dataset.value;
-          const list = dropsFor(state.metal);
-          if (list.length && !list.includes(state.drop)) state.drop = cheapest(list, (d) => adornmeGetMetalPrice(product, state.metal, d, state.size));
-          render();
-        }));
-        document.querySelectorAll('[data-action="set-gold-color"]').forEach((b) => b.addEventListener("click", () => { state.goldColor = b.dataset.value; render(); }));
-        document.querySelectorAll('[data-action="set-drop"]').forEach((b) => b.addEventListener("click", () => { state.drop = b.dataset.value; render(); }));
-        document.querySelectorAll('[data-action="set-size"]').forEach((b) => b.addEventListener("click", () => { state.size = b.dataset.value; render(); }));
-        document.querySelectorAll('[data-action="set-initial"]').forEach((b) => b.addEventListener("click", () => { state.initial = b.dataset.value; state.initialPicked = true; render(); }));
-        const eng = document.querySelector('[data-action="set-engraving"]');
-        if (eng) eng.addEventListener("input", (e) => { state.engraving = e.target.value; });
-        const addBtn = document.getElementById("addToCartBtn");
-        if (addBtn) addBtn.addEventListener("click", async () => {
-          const original = addBtn.textContent;
-          addBtn.disabled = true; addBtn.textContent = "Preparing checkout...";
-          try {
-            const config = {
-              productId: product.id,
-              options: shopifyOptions(),
-              size: (product.lengthPricing || !showSizes()) ? "" : (state.size || ""),
-              goldColor: isGoldMetal(state.metal) ? GOLD_COLORS.find((c) => c.id === state.goldColor).label : "",
-              initial: state.initial !== "—" ? state.initial : "",
-              engraving: state.engraving || "",
-              giftNote: "",
-              attributes: clientDesign ? { "Client design": `${clientDesign.id} · ${clientDesign.name} · designed by ${clientDesign.credit}` } : {},
-            };
-            if (window.AdornmeShopify && window.AdornmeShopify.addToCart) {
-              await window.AdornmeShopify.addToCart(config);
-              setTimeout(() => { addBtn.textContent = original; addBtn.disabled = false; }, 3000);
-            } else { alert("Checkout system is loading. Please try again in a moment."); addBtn.textContent = original; addBtn.disabled = false; }
-          } catch (err) { console.error(err); alert("Sorry — something went wrong. Please email mira@adornme.ai."); addBtn.textContent = original; addBtn.disabled = false; }
-        });
-      }
-
-      render();
-      loadPrices();
-    }
-  </script>
+  <script src="assets/product-page.js"></script>
   <script src="assets/mobile-menu.js"></script>
 </body>
 </html>
